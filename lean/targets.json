@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "44679bb98c143627af493cbd4bab441d7aa313775cd7932c67b56e932a7a57b1",
-      "source": {
-        "revision": "55f2d8d1f424968b2ae5aecc1a92c020981a97e6",
-        "path": "README.md",
-        "sha256": "3fb3220b10e9e4f5dd510dea4411eb7097813921886383c65b5cd0169582ecad",
-        "authors": [
-          "Ahmet Batal"
-        ],
-        "locator": "Section Four, page thirteen, the paragraph immediately preceding Theorem Four dot Two, at the sentence beginning “A first natural weakening of this conjecture”. See Definition One dot One on page two. Batal’s disproof appears in Theorem Four dot Two on pages thirteen and fourteen.",
-        "prior_credit": "Ahmet Batal refuted the assertion in Theorem Four dot Two of the same version. His six-regular distance magic graph on twenty-seven vertices has a generating magic map over the product of three cyclic groups of order three. The reduced adjacency kernel has dimension two over the field of three elements, while Proposition Four dot One requires dimension at least three for affine generation over that group."
-      },
       "reading": {
         "en": {
           "statement": "Let $G$ be a finite simple distance magic graph on $n$ vertices. Does $G$ admit an affinely generating $\\Gamma$-magic map for every finite abelian group $\\Gamma$ of order $n$?\n\nFor each such $\\Gamma$, the assertion requires a map $f:V(G)\\to\\Gamma$ and a common neighborhood sum $\\gamma\\in\\Gamma$ such that\n$$\\sum_{u\\in N_G(v)}f(u)=\\gamma\\quad\\text{for every }v\\in V(G),\\qquad\nD(f)=\\bigl\\langle f(v)-f(w)\\mid v,w\\in V(G)\\bigr\\rangle=\\Gamma.$$\n\nThe map may repeat values and may take the zero value.",
@@ -35,7 +23,43 @@
           "title": "Batal 的距离魔术图仿射生成断言",
           "value": "这项断言考察普通距离魔术标号能否保证对每个同阶阿贝尔群找到一个邻域和恒定且标签两两之差生成全群的映射。形式化原文否证可精确表述放宽双射条件后仍然存在的仿射生成障碍。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "V 为空时没有同阶群，群的零元保证群非空。V 单点时邻域为空，同阶群平凡，零和与生成条件成立。若 Γ 为循环群，普通标号的一至 n 恰给出模 n 的一组全体剩余类，逐点约化后是保邻域和的群值双射，因而也仿射生成。",
+        "correspondence": {
+          "conclusion": "在每个满足条件的图与群上，断言要求存在同一个 f 同时满足开邻域群和恒定和标签差生成全群。冻结目标以正向全称命题登记该断言。Batal 定理 4.2 的图和群给出其否定。 https://arxiv.org/pdf/2609.05934v1#page=13 https://arxiv.org/pdf/2609.05934v1#page=14",
+          "correspondence": "Target 以 SimpleGraph 和 Fintype 表示有限简单图，以等价类型和整数和表示普通标号，以两个基数的相等表示同阶。对给定图与群，存在一个函数 f 使存在统一群和值的条件与差值集合生成全群的条件同时成立。有限类型可等价替换为同势的 Fin 类型，图、群、开邻域和及生成子群随等价转移，因此固定 Type 的宇宙层级保留此有限数学陈述。 https://github.com/lean4human/L4H-20261214-182244-24AE-BatalAffinelyGeneratingGroupDistanceMagic/blob/55f2d8d1f424968b2ae5aecc1a92c020981a97e6/lean/targets/proposition/Target.lean",
+          "definitions": "第 1 至 2 页规定有限简单图、有限加法阿贝尔群、开邻域和普通距离魔术标号。群值魔术映射在每个顶点的开邻域上取同一群和。定义 1.1 的 D(f) 由所有标签之差生成，D(f) = Γ 即仿射生成。 https://arxiv.org/pdf/2609.05934v1#page=1 https://arxiv.org/pdf/2609.05934v1#page=2",
+          "hypotheses": "对每个具有普通距离魔术标号的有限简单图，遍历每个与顶点数同阶的有限加法阿贝尔群。普通标号以双射给出，其开邻域和是同一个整数。论文第 4 节的断言允许不正则或不连通的图。 https://arxiv.org/pdf/2609.05934v1#page=2 https://arxiv.org/pdf/2609.05934v1#page=13",
+          "reviewer": "site-review-YkRDYF3xldhUhjgJpXTE4OE56tOQpWsRw4aIHrdWNG0",
+          "scope": "逐字证据取自冻结 README 的题目与定义区和冻结 Target。登记的中英文文本、来源与先前贡献对照实施请求、Batal 第一版论文和固定 Trureturing 声明。书面反例的证书以精确算术复算，形式化文本采用静态审查。",
+          "source_statement": "Ahmet Batal 在《Algebraic characterizations of generating and affinely generating Γ-magic maps and Γ-distance magic labelings on regular graphs》arXiv:2609.05934v1 第 4 节印刷页及 PDF 第 13 页提出该断言。定理 4.2 前一段写道 “A first natural weakening of this conjecture is the assertion that every distance magic graph G admits an affinely generating Γ-magic map for every abelian group Γ of order |V (G)|.” https://arxiv.org/pdf/2609.05934v1#page=1 https://arxiv.org/pdf/2609.05934v1#page=13"
+        },
+        "dependencies": "Target 导入 Mathlib 并打开 BigOperators，使用 SimpleGraph.neighborFinset、Fintype.card、整数强制转换、Set.range、AddSubgroup.closure 和全子群。书面反例使用正则图的约化邻接算子及命题 4.1(a) 的空度判据。 https://arxiv.org/pdf/2609.05934v1#page=12 https://arxiv.org/pdf/2609.05934v1#page=13 https://arxiv.org/pdf/2609.05934v1#page=14",
+        "domains": "V 是有限类型，图邻接对称且无自环。DecidableRel 使开邻域能以有限集合求和，经典逻辑下任意该邻接关系都有可判定实例。Γ 为同阶的有限加法交换群。群值标号可取零、可重复，也可有真子集作为像。",
+        "evidence": {
+          "audit_sha256": "4456dd68fbd64aed0a8ca4086ffd9f32600a880ab0f32b7d34f301cb1fcb8f3e",
+          "owner_pull_request": 1,
+          "proposal_sha256": "6d8610c7a9ef40e715e9c8643938a060719641952da756d18f2626f58de3a1c0"
+        },
+        "nonvacuity": "二顶点无边图的普通标号可取一、二，邻域和为零。对二阶循环群可取标号零与一，差生成全群。三顶点路径将中心标为三，两端标为一和二，各邻域和为三，给出不正则的普通距离魔术图。Batal 的二十七顶点实例满足全部前提并否证全称结论。 https://arxiv.org/pdf/2609.05934v1#page=13 https://arxiv.org/pdf/2609.05934v1#page=14",
+        "preparer": "site-publication-55f2d8d1f424968b2ae5aecc1a92c020981a97e6",
+        "reviewer": "site-review-YkRDYF3xldhUhjgJpXTE4OE56tOQpWsRw4aIHrdWNG0",
+        "source_sha256": "3fb3220b10e9e4f5dd510dea4411eb7097813921886383c65b5cd0169582ecad",
+        "target_digest": "44679bb98c143627af493cbd4bab441d7aa313775cd7932c67b56e932a7a57b1"
+      },
+      "source": {
+        "authors": [
+          "Ahmet Batal"
+        ],
+        "locator": "Section Four, page thirteen, the paragraph immediately preceding Theorem Four dot Two, at the sentence beginning “A first natural weakening of this conjecture”. See Definition One dot One on page two. Batal’s disproof appears in Theorem Four dot Two on pages thirteen and fourteen.",
+        "path": "README.md",
+        "prior_credit": "Ahmet Batal refuted the assertion in Theorem Four dot Two of the same version. His six-regular distance magic graph on twenty-seven vertices has a generating magic map over the product of three cyclic groups of order three. The reduced adjacency kernel has dimension two over the field of three elements, while Proposition Four dot One requires dimension at least three for affine generation over that group.",
+        "revision": "55f2d8d1f424968b2ae5aecc1a92c020981a97e6",
+        "sha256": "3fb3220b10e9e4f5dd510dea4411eb7097813921886383c65b5cd0169582ecad"
+      },
+      "state": "ready",
+      "target_digest": "44679bb98c143627af493cbd4bab441d7aa313775cd7932c67b56e932a7a57b1"
     }
   }
 }

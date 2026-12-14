@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "空图、单点图和含多个连通分支的图都允许构造。对空图找不到同阶群。任意宇宙层级的有限顶点类型都可经双射换为一层 Type 内的 Fin n。",
+      "clause": "finite-simple-graph",
+      "conclusion": "每个有限简单距离魔术图都进入断言的图量词。图的正则性和连通性在此量词中是自由的。",
+      "definitions": "SimpleGraph 的邻接关系对称且无自环。有限顶点类型使邻域为有限集合。DecidableRel 可由任意邻接关系在经典逻辑下获得。",
+      "dependencies": "使用 Mathlib 的 Fintype、SimpleGraph 和 DecidableRel。有限集合及其基数在重标顶点时保持。",
+      "hypotheses": "本行给出图的结构和有限性，普通距离魔术条件由下一行起的蕴含前提给出。",
+      "nonvacuity": "有两个孤立顶点的图满足有限简单图的域条件并有普通距离魔术标号。三顶点路径也有普通距离魔术标号，且顶点度数为一、二、一。",
+      "quantifiers": "全称量化有限顶点类型 V、其 Fintype 数据、V 上的简单图 G 和邻接关系的可判定实例。n 由 Fintype.card V 确定。",
+      "scope_and_credit": "README 第 5 行第一句和 Target 第 6 行逐字对应。图的总约定见 Batal 第 1 页，量词见第 13 页。 https://arxiv.org/pdf/2609.05934v1#page=1 https://arxiv.org/pdf/2609.05934v1#page=13",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "无边图的所有求和都是空和，取 c = 0。若有孤立点且还有一条边，孤立点强制 c = 0，而正整数标签使非空邻域的和为正，因此该图不满足前提。",
+      "clause": "ordinary-distance-magic",
+      "conclusion": "此存在式等价于 G 为普通距离魔术图。它把群值存在问题限定在满足原文起点的图。",
+      "definitions": "区间子类型恰为一至 n，类型等价的正向函数就是双射。neighborFinset 收集与 v 相邻的顶点，简单图的无自环性使其为开邻域。将 ℓ 的自然数标签转换为整数后逐项相加。",
+      "dependencies": "使用 Equiv、自然数区间子类型、自然数到整数的转换以及有限求和。",
+      "hypotheses": "普通标号使用每个整数标签恰好一次。把 ℓ、c 固定后，所有顶点的整数邻域和都等于 c。",
+      "nonvacuity": "三顶点路径以三标中心、一和二标端点，中心之和为一加二，端点之和均为三。Batal 的反例以顶点序号为标号，各邻域和为 84。",
+      "quantifiers": "先存在一个双射 ℓ，再存在一个整数 c，最后对每个 v 使用同一 ℓ 和 c。蕴含前提只要求某组见证存在。",
+      "scope_and_credit": "README 第 19 行前两句和 Target 第 7 至 8 行逐字对应。定义见 Batal 第 2 页，反例标号见第 13 页。 https://arxiv.org/pdf/2609.05934v1#page=2 https://arxiv.org/pdf/2609.05934v1#page=13",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "群至少有零元，故阶为零的分支无同阶实例。一阶群为平凡群。允许同一阶的多个不同同构类型，包括三维初等阿贝尔群。",
+      "clause": "same-order-abelian-group",
+      "conclusion": "每个这样的 Γ 可独立选择映射。为否证全称命题，只需一个满足前提的图和一个同阶群。Batal 取图与群的阶均为二十七。",
+      "definitions": "AddCommGroup 给出加法、零元、逆元及交换律。Fintype.card Γ = Fintype.card V 把群阶同顶点数配对。",
+      "dependencies": "使用 AddCommGroup、Fintype 和自然数基数相等。任意有限阿贝尔群可通过双射转移到同势的有限序数类型上。",
+      "hypotheses": "给定群可为任意同阶有限阿贝尔群，群和可按无序有限邻域计算。基数等式以 Γ 及 V 的基数表述，未选择两者之间的特定双射。",
+      "nonvacuity": "任意正整数 n 都有 n 阶循环群可供该量词取值。定理 4.2 的非循环群有三乘三乘三等于二十七个元素。",
+      "quantifiers": "对每个允许的 G 和成立的普通距离魔术前提，全称量化 Γ、其加法交换群结构及有限性数据。同阶前提成立时才要求群值映射。",
+      "scope_and_credit": "README 第 5 行末段和 Target 第 9 至 10 行逐字对应。Batal 第 13 页在断言中要求群阶为顶点数。 https://arxiv.org/pdf/2609.05934v1#page=13",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "单点图到单点群有唯一函数。两个同阶群的标号可随各自群运算而变。同一个图存在不同见证时，断言只需至少一个合格见证。",
+      "clause": "group-valued-map",
+      "conclusion": "Lean 保留只有 Γ 确定之后才能选择 f 的依赖关系，也保留两项结论共享同一 f 的要求。",
+      "definitions": "函数类型 V → Γ 精确给出每个顶点的群值标签。标签值是 Γ 的元素。",
+      "dependencies": "使用函数类型、存在量词和紧随其后的合取。",
+      "hypotheses": "同阶等式作为上一层前提。此存在量词的见证随后须同时通过群和值与差生成的条件。",
+      "nonvacuity": "二顶点无边图到二阶循环群的标号可以取零和一，各邻域和为零且标签差生成全群。",
+      "quantifiers": "每个被量化的图与同阶群各自存在 f。此 f 同时用于后接的群和值存在式和仿射生成等式。",
+      "scope_and_credit": "README 第 7 行开头和 Target 第 11 行逐字对应。群值映射的类型见 Batal 第 1 至 2 页，按群取映射见第 13 页。 https://arxiv.org/pdf/2609.05934v1#page=1 https://arxiv.org/pdf/2609.05934v1#page=2 https://arxiv.org/pdf/2609.05934v1#page=13",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "空邻域的和为群的零元。任何孤立点都迫使 γ = 0。论文定义允许零与非零的共同和值。",
+      "clause": "constant-group-neighborhood-sum",
+      "conclusion": "各开邻域的群和值一致，正是论文的 Γ 魔术映射条件。若 V 非空，取任何一个顶点的邻域和就确定 γ。",
+      "definitions": "对每个开邻域的有限集合求 f 值的群和。AddCommGroup 使求和与遍历次序无关。",
+      "dependencies": "使用 BigOperators 的 Finset 求和以及 G.neighborFinset。前提中的普通标签和在整数中计算，本式的和在 Γ 中计算。",
+      "hypotheses": "求和依赖固定的图与同一个函数 f。闭邻域会额外计入 f(v)，本式由 SimpleGraph.neighborFinset 取开邻域。",
+      "nonvacuity": "无边图的任意 f 均满足此和式。三顶点路径的普通整数标签模三得到群标号，邻域和均为零。Batal 的二十七顶点实例可用论文两条核向量和一个常数坐标得到共同和为 (0, 0, 1) 的映射。",
+      "quantifiers": "在 f 已定后存在一个 γ ∈ Γ，随后对每个 v ∈ V 断言同一 γ 的等式。此存在式与生成等式共同位于 f 的存在量词内。",
+      "scope_and_credit": "README 第 7 至 8 行和 Target 第 12 行的所引片段逐字对应。定义见 Batal 第 2 页首段。 https://arxiv.org/pdf/2609.05934v1#page=2 https://arxiv.org/pdf/2609.05934v1#page=14",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "v = w 的差为零，交换顺序取负，均与生成子群相容。常值映射的差子群平凡，在 Γ 平凡时恰等于全群。",
+      "clause": "affine-difference-generation",
+      "conclusion": "该条件精确实现 D(f) = Γ。任何包含全部标签的子群也包含全部差，故仿射生成蕴含普通生成。对定理 4.2 的正则图，若三维 Γ 的魔术映射仿射生成，每个线性泛函 λ 可给出模常数的标号类 [λ∘f]。群值和式保证这些类在约化邻接核中。若该类为零，λ 消灭所有标签差，故 λ 为零。于是得到三维对偶空间到二维核的单射，矛盾。",
+      "definitions": "Set.range 收集所有 f(v) − f(w)。AddSubgroup.closure 给出包含它们的最小加法子群。等于 ⊤ 就是等于整个 Γ。",
+      "dependencies": "使用有序对的两个投影、群减法、像集合和加法子群生成。书面否证用模常数的约化邻接核及命题 4.1(a)。",
+      "hypotheses": "生成等式和群值邻域和式约束同一个 f。任取基点 w₀，有 f(v) − f(w) = (f(v) − f(w₀)) − (f(w) − f(w₀))，故只用相对基点的差也生成同一子群。",
+      "nonvacuity": "二阶群中的标签零与一产生非零差并生成全群。定理 4.2 展示存在普通生成魔术映射却不存在仿射生成魔术映射的同一个图群对。",
+      "quantifiers": "对 f 取 V × V 的全部有序对来构造差值集合。每个群元素都必须属于该集合生成的加法子群。",
+      "scope_and_credit": "README 第 9 行和 Target 第 13 行逐字对应。定义来自 Batal 第 2 页定义 1.1，反例来自其定理 4.2。 https://arxiv.org/pdf/2609.05934v1#page=2 https://arxiv.org/pdf/2609.05934v1#page=13 https://arxiv.org/pdf/2609.05934v1#page=14",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "平凡群的标签都为零。非平凡群中，常值映射虽可满足和式，却只能生成平凡的差子群。",
+      "clause": "permitted-label-values",
+      "conclusion": "仿射生成可由带重复和零的映射实现。双射魔术标号蕴含仿射生成，因为以零标签作差即可得到全群。第 2 页定义 1.1 及第 3 页定理 1.2(c) 说明了双射的额外要求。",
+      "definitions": "普通标号 ℓ 使用 Equiv，群值标号 f 使用普通函数类型。f 的像由邻域和及差生成条件共同约束。",
+      "dependencies": "使用函数空间、群的零元、差生成以及空邻域求和规则。",
+      "hypotheses": "重复值和零值与群值映射的数学定义相容。群阶与顶点数相等本身只确定基数，群值函数可为非单射。",
+      "nonvacuity": "取四顶点无边图和四阶循环群，将四个顶点依次标为零、一、一、零。邻域和恒为零，差中有一，故生成全群。普通距离魔术前提可另用一至四的整数双射满足。",
+      "quantifiers": "存在的 f 取遍函数 V → Γ 并须满足其后两项条件。量词容许 f(v) = f(w) 与 f(v) = 0，未另要求这些等式在某些顶点发生。",
+      "scope_and_credit": "README 第 11 行和 Target 第 11 至 13 行逐字对应。Batal 第 2 页定义 1.1 和第 3 页定理 1.2(c) 区分了仿射生成映射与双射标号。 https://arxiv.org/pdf/2609.05934v1#page=2 https://arxiv.org/pdf/2609.05934v1#page=3",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "6d8610c7a9ef40e715e9c8643938a060719641952da756d18f2626f58de3a1c0",
+  "repository": "lean4human/L4H-20261214-182244-24AE-BatalAffinelyGeneratingGroupDistanceMagic",
+  "reviewer_operation": "site-review-YkRDYF3xldhUhjgJpXTE4OE56tOQpWsRw4aIHrdWNG0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "永久题号 L4H-20261214-182244-24AE-BatalAffinelyGeneratingGroupDistanceMagic 的登记和管理审查坐标均为修订 1。管理回执正文与 review-context.json 相同，固定提交为 55f2d8d1f424968b2ae5aecc1a92c020981a97e6，状态为 awaiting_review。冻结 README 第 1、5 至 11、15、19 行的标题、题面、来源和假设与实施请求及登记正文逐字一致。登记的中文题面、标题、假设和来源与实施请求相同。登记同时补充题库学科元数据。冻结 Target 与实施 Target、实施请求和登记中解码出的 Lean 文本逐字节相同，含末尾换行。计算所得 SHA-256 44679bb98c143627af493cbd4bab441d7aa313775cd7932c67b56e932a7a57b1 与管理坐标一致。 https://github.com/lean4human/L4H-20261214-182244-24AE-BatalAffinelyGeneratingGroupDistanceMagic/blob/55f2d8d1f424968b2ae5aecc1a92c020981a97e6/README.md https://github.com/lean4human/L4H-20261214-182244-24AE-BatalAffinelyGeneratingGroupDistanceMagic/blob/55f2d8d1f424968b2ae5aecc1a92c020981a97e6/lean/targets/proposition/Target.lean\n\n主 PDF 的 SHA-256 与原始实施目录的 identity.json 一致，从 PDF 提取的文本与随附文本一致。题面的直接出处是 Batal 第一版第 13 页定理 4.2 前一段。第 1 页给出有限简单图和有限加法阿贝尔群的约定，第 2 页补全普通距离魔术、群值魔术映射和 Definition 1.1 的仿射差子群。题面的任意图和任意同阶群，以及对该群选择映射和共同和的量词，都由这些段落给出。正则性用于判据与反例计算。冻结 README 与 Target 将该断言的全称范围保留下来。 https://arxiv.org/pdf/2609.05934v1#page=1 https://arxiv.org/pdf/2609.05934v1#page=2 https://arxiv.org/pdf/2609.05934v1#page=13\n\nAhmet Batal 是断言的提出者及其书面否证的作者。登记的 written-result 和 written-proof 对应同一版的定理 4.2。按第 13 页表重建邻接矩阵，复核无自环、对称、每行六个邻点且原始标号之和为 84。用第 27 个顶点作基点，约化矩阵是第 13 页及附录 A 的 M，其元素为 aᵢⱼ − a₂₇,ⱼ。对第 3 至 26 行和第 1 至 24 列的子式作精确计算，行列式为 −11，模 3 非零。第 14 页所给两向量经计算均在模 3 的核中，末两坐标的二阶行列式模 3 为一。直接消元同样给出模 3 的秩 24，故空度为二。命题 4.1(a) 对三维初等阿贝尔群给出的普通生成和仿射生成阈值依次为二和三。将两个核向量补上第 27 个坐标零，并加上恒为一的第一坐标，所得魔术映射的共同群和为 (0, 0, 1)，标签张成三维且差值张成二维，印证两种阈值的区别。 https://arxiv.org/pdf/2609.05934v1#page=12 https://arxiv.org/pdf/2609.05934v1#page=13 https://arxiv.org/pdf/2609.05934v1#page=14 https://arxiv.org/pdf/2609.05934v1#page=27 https://arxiv.org/pdf/2609.05934v1#page=28\n\nBatal 将本断言归为 Cichacz 和 Froncek 群距离魔术猜想的第一种弱化。该归功见其引文 [8] 的猜想 29，并由 Cichacz、Dyrlaga 和 Froncek 第一版第 4 页猜想 1.7 复述支持。后者的群值标号按其定义须为双射，相关 PDF 摘要已与原始记录核对。对 2016 年期刊版本的定位采用上述文献互引。Batal 第 15 页另立猜想 4.4，要求标签本身生成群。固定 Trureturing 声明 claim 的生成项是 AddSubgroup.closure (Set.range f) = ⊤，result 以十二顶点图及二、二、三阶循环群的乘积证明 ¬ claim。四份上游快照的 SHA-256 及档案的 Git blob 与固定输入一致。因为差的生成子群包含于标签生成子群，Trureturing 的结果也可经此蕴含间接否证本冻结命题。Batal 的二十七顶点直接否证归给 Batal，十二顶点形式化归给 Trureturing。给定实施件的 Lean 内容为正向命题 Target，定理 4.2 的核对依据为书面证明及其算术证书。 https://arxiv.org/pdf/2609.05934v1#page=2 https://arxiv.org/pdf/2609.05934v1#page=13 https://arxiv.org/pdf/2609.05934v1#page=15 https://arxiv.org/pdf/1905.04946v1#page=4 https://github.com/the-omega-institute/trureturing/blob/2e51c23e4a38f3bd4de097f35feef5be655f4726/D5/S3/Combinatorics/Graph/DistanceMagic/BatalGeneratingMagicRefutation.lean#L36 https://github.com/the-omega-institute/trureturing/blob/2e51c23e4a38f3bd4de097f35feef5be655f4726/D5/S3/Combinatorics/Graph/DistanceMagic/BatalGeneratingMagicRefutation.lean#L165\n\n格式以给定 Ateş 证据和实际接受的 Divianszky 等人对称探测效率界紧性源审查为准。后者的固定请求结构含双语 reading、逐字证据对、review_scope 以及 supported 和 matches 审计字段。提交回执为 HTTP 200，后续状态为 submitted，披露回执为 accepted。去掉独立的 agentDisclosure 后，规范 JSON 的 SHA-256 为 74998f1145187b751e294b58a24fefac2f7a5631e682aec765e53373a2d3582f，与披露回执相同。本证据沿用该结构，审查肯定的是命题与归功的对应。",
+  "source_digest": "3fb3220b10e9e4f5dd510dea4411eb7097813921886383c65b5cd0169582ecad",
+  "target_id": "proposition"
+}
